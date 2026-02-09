@@ -44,7 +44,7 @@ for infile in *.fasta; do
         #Make a new directory for the hydrogenases
         mkdir ${genomename}_HydDB
             #Start the first annotation using the hydrogenase database
-            singularity exec --bind ${Database_PWD},${PWD}:${Container_PWD}/blast+/blast+.sif ${Container_PWD}/blast+/blast+.sif blastp -num_threads 8 -outfmt "6 qseqid sseqid pident length mismatch gapopen qstart qend qseq sstart send evalue bitscore qcovs" -query ./${genomename}_prokka_out/${genomename}.faa -db ${Database_PWD}/HydDB_uniq -out ./${genomename}_HydDB/${genomename}_HydDB-annotations.tsv -evalue 1e-10
+            singularity exec --bind ${Database_PWD},${PWD}:${Container_PWD}/blast+/blast+.sif ${Container_PWD}/blast+/blast+.sif blastp -num_threads 8 -outfmt "6 qseqid sseqid pident length mismatch gapopen qstart qend qseq sstart send evalue bitscore qcovs" -query ./${genomename}_prokka_out/${genomename}.faa -db ${Database_PWD}/HydDB -out ./${genomename}_HydDB/${genomename}_HydDB-annotations.tsv -evalue 1e-10
             echo "Done hydrogenases for ${genomename}"
         
         #Make a new directory for the arCOGs
